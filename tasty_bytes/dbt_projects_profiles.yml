@@ -1,0 +1,14 @@
+# The dbt_projects_profiles.yml works the same way as profiles.yml, but is specifically for dbt Projects on Snowflake.
+# This allows your team to work seamlessly between local setups (~/.dbt/profiles.yml) and dbt Projects.
+# You can rename this file to profiles.yml if you only work in Snowflake.
+
+tasty_bytes:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: SNOWFLAKE_LEARNING_DB
+      schema: TASTY_BYTES_DBT
+      threads: 8
