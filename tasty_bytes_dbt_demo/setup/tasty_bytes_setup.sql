@@ -12,7 +12,6 @@
 --
 -- NOTE: Before running this script in a workspace, comment out any CREATE statements
 -- for objects you already created during the "Set up your environment" steps:
---   CREATE OR REPLACE WAREHOUSE ...
 --   CREATE OR REPLACE API INTEGRATION ...
 --   CREATE OR REPLACE NETWORK RULE ...
 --   CREATE OR REPLACE EXTERNAL ACCESS INTEGRATION ...
@@ -29,9 +28,16 @@ USE ROLE ACCOUNTADMIN;
 -- including idle time before auto-suspend, so this warehouse auto-suspends after
 -- 60 seconds and is resized to SMALL at the end of this script.
 -- Alternatively, you can use an existing warehouse in your account.
+-- CREATE OR ALTER makes this step safe to rerun if the warehouse already exists.
+--
+-- The ALTER USER statement sets this warehouse as your default. The dev
+-- environment in env.yml resolves CURRENT_WAREHOUSE(), which is empty without
+-- a default warehouse. Sign out of Snowsight and sign back in afterwards so
+-- your session picks up the new default; a browser refresh is not enough.
 -- =============================================================================
 
-CREATE WAREHOUSE tasty_bytes_dbt_wh WAREHOUSE_SIZE = XLARGE AUTO_SUSPEND = 60;
+CREATE OR ALTER WAREHOUSE tasty_bytes_dbt_wh WAREHOUSE_SIZE = XLARGE AUTO_SUSPEND = 60;
+ALTER USER SET DEFAULT_WAREHOUSE = tasty_bytes_dbt_wh;
 
 -- =============================================================================
 -- STEP 2: Create a database and schemas for integrations and model materializations
