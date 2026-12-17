@@ -30,14 +30,15 @@ USE ROLE ACCOUNTADMIN;
 -- Alternatively, you can use an existing warehouse in your account.
 -- CREATE OR ALTER makes this step safe to rerun if the warehouse already exists.
 --
--- The ALTER USER statement sets this warehouse as your default. The dev
--- environment in env.yml resolves CURRENT_WAREHOUSE(), which is empty without
--- a default warehouse. Sign out of Snowsight and sign back in afterwards so
--- your session picks up the new default; a browser refresh is not enough.
+-- The dev environment in env.yml resolves CURRENT_WAREHOUSE(), which is empty
+-- if your user has no default warehouse. If you see "Could not evaluate
+-- environment variable DBT_CURRENT_WH", uncomment the ALTER USER statement
+-- below, run it, then sign out of Snowsight and sign back in to start a new
+-- session. Refreshing the browser does not pick up the new default.
 -- =============================================================================
 
 CREATE OR ALTER WAREHOUSE tasty_bytes_dbt_wh WAREHOUSE_SIZE = XLARGE AUTO_SUSPEND = 60;
-ALTER USER SET DEFAULT_WAREHOUSE = tasty_bytes_dbt_wh;
+-- ALTER USER SET DEFAULT_WAREHOUSE = tasty_bytes_dbt_wh;
 
 -- =============================================================================
 -- STEP 2: Create a database and schemas for integrations and model materializations
